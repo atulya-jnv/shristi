@@ -33,7 +33,7 @@ const INITIAL_MEMORIES = [
     viewPos: { x: -3.2, y: 4.4, z: 18 },
     themeColors: ['#4a0e1e', '#d4af37', '#f8bbd0'],
     motif: 'sunrise',
-    imageUrl: './photo1.jpg'
+    imageUrl: './photo1.jpeg'
   },
   {
     id: 2,
@@ -46,7 +46,7 @@ const INITIAL_MEMORIES = [
     viewPos: { x: 3.2, y: 4.4, z: 12 },
     themeColors: ['#2c1810', '#e8b4bc', '#f3e5ab'],
     motif: 'stars',
-    imageUrl: './photo2.jpg'
+    imageUrl: './photo2.jpeg'
   },
   {
     id: 3,
@@ -59,7 +59,7 @@ const INITIAL_MEMORIES = [
     viewPos: { x: -3.2, y: 4.4, z: 4 },
     themeColors: ['#3b0a18', '#f48fb1', '#fff8e7'],
     motif: 'beautiful',
-    imageUrl: './photo3.png'
+    imageUrl: './photo3.jpeg'
   },
   {
     id: 4,
@@ -73,7 +73,7 @@ const INITIAL_MEMORIES = [
     viewPos: { x: 3.2, y: 4.4, z: -4 },
     themeColors: ['#4a1525', '#d4af37', '#fce4ec'],
     motif: 'palace',
-    imageUrl: './photo4.jpg'
+    imageUrl: './photo4.jpeg'
   },
   {
     id: 5,
@@ -86,7 +86,7 @@ const INITIAL_MEMORIES = [
     viewPos: { x: -3.2, y: 4.4, z: -12.5 },
     themeColors: ['#2a0812', '#e6c65a', '#f8bbd0'],
     motif: 'crown',
-    imageUrl: './photo5.png'
+    imageUrl: './photo5.jpeg'
   }
 ];
 
@@ -156,7 +156,7 @@ const SCENE_WAYPOINTS = [
     shortLabel: 'Portrait',
     pos: { x: 0, y: 3.4, z: -21.5 },
     lookAt: { x: 0, y: 4.8, z: -30 },
-    description: 'The Sovereign Rotunda featuring Shristi’s centerpiece portrait.'
+    description: 'The Sovereign Rotunda featuring Srishti’s centerpiece portrait.'
   },
   {
     id: 'garden',
@@ -180,7 +180,7 @@ const SCENE_WAYPOINTS = [
     shortLabel: 'Crown',
     pos: { x: 0, y: 3.1, z: -96.5 },
     lookAt: { x: 0, y: 2.9, z: -102.5 },
-    description: 'The Royal Pavilion where Princess Shristi claims her birthday crown.'
+    description: 'The Royal Pavilion where Princess Srishti claims her birthday crown.'
   },
   {
     id: 'reveal',
@@ -664,7 +664,7 @@ function createRoyalPortraitTexture(loadedImg = null) {
 
   ctx.fillStyle = '#fdfbf7';
   ctx.font = 'bold 30px Georgia, serif';
-  ctx.fillText('PRINCESS SHRISTI', 300, 696);
+  ctx.fillText('PRINCESS Srishti', 300, 696);
 
   ctx.fillStyle = '#e8b4bc';
   ctx.font = 'italic 15px Georgia, serif';
@@ -710,7 +710,7 @@ export default function App() {
   const [crownRevealCardOpen, setCrownRevealCardOpen] = useState(false);
 
   const [memories, setMemories] = useState(INITIAL_MEMORIES);
-  const [shristiPortraitUrl, setShristiPortraitUrl] = useState('./photo6.jpg');
+  const [SrishtiPortraitUrl, setSrishtiPortraitUrl] = useState('./photo6.jpeg');
 
   const [isMuted, setIsMuted] = useState(false);
   const [musicVolume, setMusicVolume] = useState(0.55);
@@ -936,14 +936,14 @@ export default function App() {
     reader.readAsDataURL(file);
   };
 
-  const handleShristiPortraitUpload = (file) => {
+  const handleSrishtiPortraitUpload = (file) => {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (e) => {
       const dataUrl = e.target.result;
       const img = new Image();
       img.onload = () => {
-        setShristiPortraitUrl(dataUrl);
+        setSrishtiPortraitUrl(dataUrl);
         const portraitMesh = sceneObjectsRef.current.portraitMesh;
         if (portraitMesh) {
           const newTex = createRoyalPortraitTexture(img);
@@ -1541,7 +1541,7 @@ export default function App() {
       portraitMat.map = createRoyalPortraitTexture(defaultPortraitImg);
       portraitMat.needsUpdate = true;
     };
-    defaultPortraitImg.src = './photo6.jpg';
+    defaultPortraitImg.src = './photo6.jpeg';
 
     const portraitSpot = new THREE.PointLight('#ffdf91', 2.2, 16);
     portraitSpot.position.set(0, 3.8, 3.5);
@@ -2133,7 +2133,7 @@ export default function App() {
           detected = {
             type: 'portrait',
             title: 'You are wonderfully unique.',
-            subtitle: 'The Sovereign Portrait of Princess Shristi',
+            subtitle: 'The Sovereign Portrait of Princess Srishti',
             buttonText: 'INSPECT ROYAL PORTRAIT'
           };
         }
@@ -2156,7 +2156,7 @@ export default function App() {
         if (!detected && Math.hypot(cx - 0, cz - -85.5) < 6.8) {
           detected = {
             type: 'letter',
-            title: 'TO: HER ROYAL HIGHNESS SHRISTI',
+            title: 'TO: HER ROYAL HIGHNESS Srishti',
             subtitle: 'A wax-sealed birthday letter rests upon the writing desk.',
             buttonText: 'OPEN ROYAL LETTER'
           };
@@ -2166,7 +2166,7 @@ export default function App() {
           detected = {
             type: 'crown',
             title: 'Every birthday princess deserves her crown.',
-            subtitle: 'The Royal Pavilion of Princess Shristi',
+            subtitle: 'The Royal Pavilion of Princess Srishti',
             buttonText: 'CLAIM YOUR CROWN'
           };
         }
@@ -2203,7 +2203,7 @@ export default function App() {
         <Crown className="w-16 h-16 text-[#d4af37] mb-4" />
         <h1 className="text-3xl font-bold text-[#f3e5ab] mb-2">THE DISNEY REGENCY</h1>
         <p className="max-w-md text-[#e8b4bc]">
-          Happy Birthday, Your Highness Shristi! Please enable hardware acceleration (WebGL) in
+          Happy Birthday, Your Highness Srishti! Please enable hardware acceleration (WebGL) in
           your browser to explore your 3D Royal Palace.
         </p>
       </div>
@@ -2271,7 +2271,7 @@ export default function App() {
               THE DISNEY REGENCY
             </h1>
             <p className="text-base sm:text-xl italic text-[#d8a7b1] mb-6 sm:mb-8">
-              A Royal Birthday Experience for Princess Shristi
+              A Royal Birthday Experience for Princess Srishti
             </p>
 
             <div className="max-w-xs mx-auto mb-6 sm:mb-8">
@@ -2339,7 +2339,7 @@ export default function App() {
             <button
               onClick={() => setCustomizerOpen(true)}
               className="flex items-center gap-1 px-2.5 py-1.5 rounded-sm border border-[#d4af37]/60 bg-[#3b0a18]/90 hover:bg-[#4a0e1e] text-[#f3e5ab] text-[10px] sm:text-xs tracking-wider uppercase transition cursor-pointer"
-              title="Upload Shristi's Portrait & Memory Photos"
+              title="Upload Srishti's Portrait & Memory Photos"
             >
               <Camera className="w-3.5 h-3.5 text-[#d4af37]" />
               <span>Photos</span>
@@ -2566,7 +2566,7 @@ export default function App() {
 
               <label className="mt-3 inline-flex items-center gap-2 px-3.5 py-2 rounded-sm border border-[#d4af37]/70 bg-[#3b0a18] hover:bg-[#4a0e1e] text-[#f3e5ab] text-[11px] sm:text-xs tracking-wider uppercase cursor-pointer transition">
                 <Upload className="w-3.5 h-3.5 text-[#d4af37]" />
-                <span>Replace Photograph</span>
+                <span>Wanna try another photo..graph</span>
                 <input
                   type="file"
                   accept="image/*"
@@ -2654,10 +2654,10 @@ export default function App() {
             </h3>
 
             <div className="mx-auto w-52 h-64 sm:w-64 sm:h-80 border-4 border-[#d4af37] bg-[#3b0a18] rounded-sm overflow-hidden shadow-[0_0_35px_rgba(212,175,55,0.3)] mb-5 flex items-center justify-center">
-              {shristiPortraitUrl ? (
+              {SrishtiPortraitUrl ? (
                 <img
-                  src={shristiPortraitUrl}
-                  alt="Princess Shristi Royal Portrait"
+                  src={SrishtiPortraitUrl}
+                  alt="Princess Srishti Royal Portrait"
                   onError={handleImgError}
                   className="w-full h-full object-cover"
                 />
@@ -2665,7 +2665,7 @@ export default function App() {
                 <div className="p-4 text-center">
                   <Crown className="w-12 h-12 text-[#f3e5ab] mx-auto mb-2" />
                   <p className="text-base font-bold text-[#fdfbf7]">HER ROYAL HIGHNESS</p>
-                  <p className="text-lg font-bold text-[#d4af37] mb-2">PRINCESS SHRISTI</p>
+                  <p className="text-lg font-bold text-[#d4af37] mb-2">PRINCESS Srishti</p>
                 </div>
               )}
             </div>
@@ -2673,14 +2673,14 @@ export default function App() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <label className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#b8860b] via-[#d4af37] to-[#b8860b] text-[#1a040a] font-bold text-xs tracking-widest uppercase rounded-sm cursor-pointer shadow-lg">
                 <Upload className="w-4 h-4" />
-                <span>Upload Shristi's Portrait</span>
+                <span>Upload Srishti's Portrait</span>
                 <input
                   type="file"
                   accept="image/*"
                   className="hidden"
                   onChange={(e) => {
                     if (e.target.files?.[0]) {
-                      handleShristiPortraitUpload(e.target.files[0]);
+                      handleSrishtiPortraitUpload(e.target.files[0]);
                     }
                   }}
                 />
@@ -2752,12 +2752,12 @@ export default function App() {
                 <Crown className="w-6 h-6 sm:w-7 sm:h-7 text-[#f3e5ab]" />
               </div>
               <p className="text-[10px] sm:text-[11px] tracking-[0.25em] uppercase text-[#7a091e] font-bold text-center">
-                TO: HER ROYAL HIGHNESS SHRISTI
+                TO: HER ROYAL HIGHNESS Srishti
               </p>
             </div>
 
             <div className="space-y-3.5 text-sm sm:text-lg leading-relaxed font-serif text-[#2c1810]">
-              <p className="font-bold text-lg sm:text-xl text-[#4a0e1e]">Dear Shristi,</p>
+              <p className="font-bold text-lg sm:text-xl text-[#4a0e1e]">Dear Srishti,</p>
               <p>
                 Some people become a part of your life, and some people have been there for almost your entire life. You're the second kind.
               </p>
@@ -2815,14 +2815,14 @@ export default function App() {
               THE ROYAL BIRTHDAY CORONATION
             </p>
             <h3 className="text-xl sm:text-3xl font-bold text-[#fdfbf7] mb-4">
-              Her Royal Highness Shristi
+              Her Royal Highness Srishti
             </h3>
 
-            {shristiPortraitUrl && (
+            {SrishtiPortraitUrl && (
               <div className="mx-auto w-36 h-44 sm:w-44 sm:h-52 border-2 border-[#d4af37] rounded-sm overflow-hidden mb-4 shadow-[0_0_30px_rgba(212,175,55,0.4)]">
                 <img
-                  src={shristiPortraitUrl}
-                  alt="Princess Shristi"
+                  src={SrishtiPortraitUrl}
+                  alt="Princess Srishti"
                   onError={handleImgError}
                   className="w-full h-full object-cover"
                 />
@@ -2860,7 +2860,7 @@ export default function App() {
               HAPPY BIRTHDAY
             </h1>
             <h2 className="text-xl sm:text-4xl font-bold tracking-[0.16em] text-[#fdfbf7] mb-5">
-              PRINCESS SHRISTI
+              PRINCESS Srishti
             </h2>
 
             <div className="w-20 h-0.5 bg-[#d4af37] mx-auto mb-5" />
@@ -2921,7 +2921,7 @@ export default function App() {
             </div>
 
             <p className="text-xs text-[#e8b4bc] italic mb-5">
-              Upload real photographs for Princess Shristi’s central portrait and the five Memory
+              Upload real photographs for Princess Srishti’s central portrait and the five Memory
               Gallery frames. They immediately appear inside the 3D palace frames.
             </p>
 
@@ -2930,17 +2930,17 @@ export default function App() {
                 Scene V — Central Masterpiece Frame
               </div>
               <div className="text-sm font-bold text-[#fdfbf7] mb-3">
-                Princess Shristi’s Royal Portrait
+                Princess Srishti’s Royal Portrait
               </div>
               <label className="inline-flex items-center gap-2 px-4 py-2 bg-[#d4af37] text-[#1a040a] font-bold text-xs tracking-wider uppercase rounded-sm cursor-pointer hover:bg-[#f3e5ab] transition">
                 <Upload className="w-3.5 h-3.5" />
-                <span>{shristiPortraitUrl ? 'Change Portrait Photo' : 'Upload Portrait Photo'}</span>
+                <span>{SrishtiPortraitUrl ? 'Change Portrait Photo' : 'Upload Portrait Photo'}</span>
                 <input
                   type="file"
                   accept="image/*"
                   className="hidden"
                   onChange={(e) => {
-                    if (e.target.files?.[0]) handleShristiPortraitUpload(e.target.files[0]);
+                    if (e.target.files?.[0]) handleSrishtiPortraitUpload(e.target.files[0]);
                   }}
                 />
               </label>
